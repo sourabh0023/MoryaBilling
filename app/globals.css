@@ -528,3 +528,16 @@ button:disabled{opacity:.42;cursor:not-allowed}
 [data-theme="dark"] .settings-row .sign-out-btn{color:#f87171;border-color:#7f1d1d;background:#3b1518}
 [data-theme="dark"] .settings-row .sign-out-btn:hover{background:#4c1b20;border-color:#991b1b}
 [data-theme="dark"] .settings-row .currency-pill{color:#4ade80;border-color:#166534;background:#10291b}
+
+/* UPI scan-and-pay checkout */
+.payment-choice{display:grid;gap:10px;margin:16px 0 12px;color:var(--text);font-size:13px}
+.payment-choice>div{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.payment-choice button{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--text);font-weight:700;font-size:12px}
+.payment-choice button.active{border-color:var(--orange);background:color-mix(in srgb,var(--orange) 12%,var(--surface));color:var(--orange)}
+.upi-payment-panel{display:flex;flex-direction:column;align-items:center;gap:9px;margin:14px 0;padding:17px 12px;border:1px solid var(--line);border-radius:18px;background:var(--surface-2);text-align:center}
+.upi-payment-panel>strong{font-size:17px;color:var(--text)}
+.upi-payment-panel img{display:block;width:220px;height:220px;max-width:100%;object-fit:contain;padding:8px;border-radius:12px;background:#fff}
+.upi-payment-panel>span{font-size:12px;font-weight:700;color:var(--text)}
+.upi-payment-panel>small{font-size:11px;color:var(--muted)}
+.upi-payment-panel p{max-width:340px;margin:3px 0;color:var(--muted);font-size:11px;line-height:1.5}
+.upi-payment-panel a{color:var(--orange);font-size:12px;font-weight:700;text-decoration:none;padding:7px}
