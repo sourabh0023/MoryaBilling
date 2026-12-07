@@ -245,16 +245,16 @@ export default function Home() {
     setShowTableOrderModal(true);
     void selectTable(name);
   };
-  const markPaid = async (bill: Bill) => {
+  const markPaid = async (bill: Bill, paymentMethod = payment) => {
     if (!supabase) { setNotice("Supabase is not configured."); return; }
     const paidAt = new Date().toISOString();
-    const { error } = await supabase.from("pos_bills").update({ status: "Paid", payment, paid_at: paidAt, updated_at: paidAt }).eq("id", bill.id);
+    const { error } = await supabase.from("pos_bills").update({ status: "Paid", payment: paymentMethod, paid_at: paidAt, updated_at: paidAt }).eq("id", bill.id);
     if (error) { setNotice("Payment was not recorded. The table remains occupied. " + error.message); return; }
     const draftResult = await supabase.from("pos_active_orders").delete().eq("table_name", bill.table);
     if (draftResult.error) setNotice("Payment recorded, but the draft could not be cleared: " + draftResult.error.message);
     setActiveOrders(old => old.filter(o => o.table_name !== bill.table));
     if (table === bill.table) { setCart([]); setEditingBillId(null); setShowTableOrderModal(false); }
-    setBills(old => old.map(b => b.id === bill.id ? { ...b, status: "Paid", payment } : b));
+    setBills(old => old.map(b => b.id === bill.id ? { ...b, status: "Paid", payment: paymentMethod } : b));
     setNotice(`Bill ${bill.id} marked paid. Table ${bill.table} is now available.`);
   };
   const elapsed = (start?: string) => { if (!start) return "00:00:00"; const seconds = Math.max(0, Math.floor((clockNow - new Date(start).getTime()) / 1000)); return [Math.floor(seconds / 3600), Math.floor((seconds % 3600) / 60), seconds % 60].map(n => String(n).padStart(2, "0")).join(":"); };
@@ -363,7 +363,7 @@ export default function Home() {
           </aside>
         </div>
       </section></div>}
-      {active === "Bill History" && <section className="content-card"><div className="section-count-row"><span className="count-pill">{bills.length} bills</span></div>{bills.length===0?<div className="empty"><ReceiptText size={28}/><strong>No bills yet</strong><span>Saved bills will appear here.</span><button className="primary-small" onClick={()=>setActive("Billing")}>Create first bill</button></div>:<div className="table-wrap"><table><thead><tr><th>Bill number</th><th>Date & time</th><th>Table</th><th>Payment</th><th>Status</th><th>Total</th><th>Actions</th></tr></thead><tbody>{bills.map(b=><tr key={b.id}><td><strong>{b.id}</strong></td><td>{b.date}</td><td>{b.table}</td><td>{b.payment}</td><td><span className={b.status === "Paid" ? "paid-pill" : "count-pill"}>{b.status}</span></td><td><strong>{money(b.total)}</strong></td><td><button className="table-action" onClick={()=>startEdit(b)}>View / edit</button>{b.status.toLowerCase()==="pending" && <button className="table-action" onClick={()=>{setPayment("UPI");void markPaid(b);}}>Confirm UPI received</button>}<button className="table-action" onClick={()=>printReceipt(b)}><Printer size={13}/> Reprint</button></td></tr>)}</tbody></table></div>}</section>}
+      {active === "Bill History" && <section className="content-card"><div className="section-count-row"><span className="count-pill">{bills.length} bills</span></div>{bills.length===0?<div className="empty"><ReceiptText size={28}/><strong>No bills yet</strong><span>Saved bills will appear here.</span><button className="primary-small" onClick={()=>setActive("Billing")}>Create first bill</button></div>:<div className="table-wrap"><table><thead><tr><th>Bill number</th><th>Date & time</th><th>Table</th><th>Payment</th><th>Status</th><th>Total</th><th>Actions</th></tr></thead><tbody>{bills.map(b=><tr key={b.id}><td><strong>{b.id}</strong></td><td>{b.date}</td><td>{b.table}</td><td>{b.payment}</td><td><span className={b.status === "Paid" ? "paid-pill" : "count-pill"}>{b.status}</span></td><td><strong>{money(b.total)}</strong></td><td><button className="table-action" onClick={()=>startEdit(b)}>View / edit</button>{b.status.toLowerCase()==="pending" && <button className="table-action" onClick={()=>{void markPaid(b,"UPI");}}>Confirm UPI received</button>}<button className="table-action" onClick={()=>printReceipt(b)}><Printer size={13}/> Reprint</button></td></tr>)}</tbody></table></div>}</section>}
       {active === "Reports" && <section className="content-card">
         <div className="report-period-tabs" role="tablist" aria-label="Report period">
           <button type="button" className={reportPeriod==="day"?"active":""} onClick={()=>setReportPeriod("day")}>Today</button>
