@@ -303,7 +303,8 @@ export default function Home() {
     setSaving(true);
     const now = new Date().toISOString();
     const billId = editingBillId ?? ("MB-" + Date.now().toString().slice(-7));
-    const isUpiPending = payment === "UPI";\n    const payload = { id: billId, table_name: table, items: cart, subtotal: total, discount: 0, total, payment, status: isUpiPending ? "Pending" : "Paid", paid_at: isUpiPending ? null : now, updated_at: now, ...(editingBillId ? {} : { created_at: now }) };
+    const isUpiPending = payment === "UPI";
+    const payload = { id: billId, table_name: table, items: cart, subtotal: total, discount: 0, total, payment, status: isUpiPending ? "Pending" : "Paid", paid_at: isUpiPending ? null : now, updated_at: now, ...(editingBillId ? {} : { created_at: now }) };
     const { error } = await supabase.from("pos_bills").upsert(payload, { onConflict: "restaurant_id,id" });
     if (error) { printWindow?.close(); setNotice("Order was not saved. Please try again. " + error.message); savingRef.current = false; setSaving(false); return; }
     const draftDelete = await supabase.from("pos_active_orders").delete().eq("table_name", table);
