@@ -234,6 +234,15 @@ export default function Home() {
       } else { setCart([]); setEditingBillId(null); }
     } finally { window.setTimeout(() => setDraftLoading(false), Math.max(0, 1000 - (Date.now() - loadingStartedAt))); }
   };
+  useEffect(() => {
+    if (!showTableOrderModal) return;
+    // Every newly opened table starts with the complete menu, never the
+    // previously selected Favorites filter from another table/session.
+    setFavoritesOnly(false);
+    setCategory("All");
+    setSearch("");
+  }, [showTableOrderModal, table]);
+
   const openTable = (name: string) => {
     // Open immediately for a responsive client-side feel, then hydrate the selected table's draft.
     setTable(name);
