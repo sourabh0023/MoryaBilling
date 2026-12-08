@@ -238,7 +238,7 @@ export default function Home() {
     if (!showTableOrderModal) return;
     // Every newly opened table starts with the complete menu, never the
     // previously selected Favorites filter from another table/session.
-    setFavoritesOnly(false);
+    setFavoritesOnly(true);
     setCategory("All");
     setSearch("");
   }, [showTableOrderModal, table]);
@@ -250,7 +250,7 @@ export default function Home() {
     setEditingBillId(null);
     setSearch("");
     setCategory("All");
-    setFavoritesOnly(false);
+    setFavoritesOnly(true);
     setShowTableOrderModal(true);
     void selectTable(name);
   };
