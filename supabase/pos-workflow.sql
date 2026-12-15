@@ -1,5 +1,5 @@
 -- MoryaBilling POS workflow tables. Run in Supabase SQL Editor once.
--- The UI requires owner sign-in. Policies allow authenticated sessions only.
+-- The UI requires authenticated sign-in. Tenant-scoped policies are added by the security migrations.
 -- Disable public sign-ups in Supabase and create the owner account in the Dashboard.
 create table if not exists public.pos_menu_items (
   id bigint primary key,
@@ -96,15 +96,9 @@ alter table public.pos_restaurant_tables enable row level security;
 alter table public.pos_restaurant_settings enable row level security;
 alter table public.pos_bills enable row level security;
 alter table public.pos_active_orders enable row level security;
-drop policy if exists "pos_menu_public_access" on public.pos_menu_items;
-create policy "pos_menu_public_access" on public.pos_menu_items for all to authenticated using (true) with check (true);
-drop policy if exists "pos_tables_public_access" on public.pos_restaurant_tables;
-create policy "pos_tables_public_access" on public.pos_restaurant_tables for all to authenticated using (true) with check (true);
-drop policy if exists "pos_settings_public_access" on public.pos_restaurant_settings;
-create policy "pos_settings_public_access" on public.pos_restaurant_settings for all to authenticated using (true) with check (true);
-drop policy if exists "pos_bills_public_access" on public.pos_bills;
-create policy "pos_bills_public_access" on public.pos_bills for all to authenticated using (true) with check (true);
-drop policy if exists "pos_drafts_public_access" on public.pos_active_orders;
-create policy "pos_drafts_public_access" on public.pos_active_orders for all to authenticated using (true) with check (true);
+-- Fail closed: do not grant every authenticated account access to all restaurant data.
+-- Run supabase/multi-tenant-migration.sql and then
+-- supabase/security-hardening.sql to create restaurant-scoped RLS policies.
+-- Until those migrations are applied, authenticated users cannot access POS rows.
 grant usage on schema public to authenticated;
 grant select, insert, update, delete on public.pos_menu_items, public.pos_restaurant_tables, public.pos_restaurant_settings, public.pos_bills, public.pos_active_orders to authenticated;
