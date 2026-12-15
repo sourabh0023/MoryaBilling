@@ -83,9 +83,7 @@ end
 $$;
 
 alter table public.restaurants enable row level security;
-alter table public.restaurants force row level security;
 alter table public.restaurant_members enable row level security;
-alter table public.restaurant_members force row level security;
 
 alter table public.pos_menu_items enable row level security;
 alter table public.pos_menu_items force row level security;
@@ -138,7 +136,7 @@ with check (restaurant_id = (select public.current_restaurant_id()));
 revoke all on public.restaurants, public.restaurant_members,
   public.pos_menu_items, public.pos_restaurant_tables,
   public.pos_restaurant_settings, public.pos_bills,
-  public.pos_active_orders from anon;
+  public.pos_active_orders from public, anon;
 
 revoke insert, update, delete on public.restaurants,
   public.restaurant_members from authenticated;
