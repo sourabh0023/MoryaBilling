@@ -713,3 +713,59 @@ input,select,textarea{accent-color:var(--orange)}
 .app .notice{background:linear-gradient(110deg,rgba(244,123,32,.17),rgba(244,123,32,.055));border-color:rgba(244,123,32,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 9px 26px rgba(0,0,0,.08)}
 .app .mobile-cart{border:1px solid rgba(255,255,255,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 16px 38px rgba(0,0,0,.28)}
 @media(prefers-reduced-transparency:reduce){.app .sidebar,.app .topbar,.app .content-card,.app .cart-panel,.app .checkout-modal,.app .install-help,.app .menu-card,.app .report-card,.app .order-meta,.app .search-box,.app .table-select,.app .payment-option{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--surface)}}
+
+
+/* Landscape phone/tablet: keep the desktop sidebar independently scrollable */
+@media screen and (orientation: landscape) and (max-height: 600px) and (min-width: 801px) {
+  html, body {
+    min-height: 100%;
+    min-height: 100dvh;
+  }
+  .app {
+    min-height: 100vh;
+    min-height: 100dvh;
+    align-items: stretch;
+  }
+  .app > .sidebar {
+    position: sticky !important;
+    top: 0 !important;
+    align-self: flex-start;
+    box-sizing: border-box;
+    height: 100vh !important;
+    height: 100dvh !important;
+    min-height: 0 !important;
+    max-height: 100vh;
+    max-height: 100dvh;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    padding-bottom: 16px;
+  }
+  .app > .sidebar > nav {
+    flex: 0 0 auto;
+    overflow: visible;
+  }
+  .app > .sidebar > .sidebar-bottom {
+    flex: 0 0 auto;
+    margin-top: auto;
+  }
+  .app > .main-panel {
+    min-width: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+}
+
+/* Respect the device's usable viewport when running as an installed web app */
+@media (display-mode: standalone), (display-mode: fullscreen) {
+  html, body {
+    min-height: 100%;
+    min-height: 100dvh;
+  }
+  .app {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+}
