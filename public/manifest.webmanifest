@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "Morya Misal Billing",
+  "short_name": "MoryaBilling",
+  "description": "Restaurant billing and POS for Morya Misal",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#111315",
+  "theme_color": "#111315",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
