@@ -238,7 +238,7 @@ export default function Home() {
     if (!showTableOrderModal) return;
     // Every newly opened table starts with the complete menu, never the
     // previously selected Favorites filter from another table/session.
-    setFavoritesOnly(true);
+    setFavoritesOnly(false);
     setCategory("All");
     setSearch("");
   }, [showTableOrderModal, table]);
@@ -250,7 +250,7 @@ export default function Home() {
     setEditingBillId(null);
     setSearch("");
     setCategory("All");
-    setFavoritesOnly(true);
+    setFavoritesOnly(false);
     setShowTableOrderModal(true);
     void selectTable(name);
   };
@@ -334,17 +334,17 @@ export default function Home() {
      setEditingBillId(b.id); setTable(b.table); setCart(b.items.map(i=>({...i}))); setPayment(b.payment === "Not recorded" ? "Cash" : b.payment); setHistoryEditing(true); setShowTableOrderModal(true); setNotice("");
    };
     const nav = [{name:"Billing",icon:LayoutDashboard},{name:"Menu",icon:UtensilsCrossed},{name:"Bill History",icon:ClipboardList},{name:"Reports",icon:BarChart3},{name:"X-Ray",icon:Activity},{name:"Settings",icon:Settings}];
-  if (authLoading) return <main className={dark ? "app dark auth-screen" : "app light auth-screen"}><section className="auth-card"><div className="brand-mark"><UtensilsCrossed size={24}/></div><h1>MoryaBilling</h1><p>Checking secure sign-in…</p></section></main>;
+  if (authLoading) return <main className={dark ? "app dark auth-screen" : "app light auth-screen"}><section className="auth-card auth-skeleton" aria-label="Loading MoryaBilling"><div className="skeleton skeleton-mark"/><div className="skeleton skeleton-title"/><div className="skeleton skeleton-line"/><div className="skeleton skeleton-line short"/><div className="skeleton skeleton-action"/></section></main>;
   if (!supabase) return <main className={dark ? "app dark auth-screen" : "app light auth-screen"}><section className="auth-card"><div className="brand-mark"><UtensilsCrossed size={24}/></div><h1>MoryaBilling</h1><p>Configure NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in Vercel to continue.</p></section></main>;
   if (!session) return <main className={dark ? "app dark auth-screen" : "app light auth-screen"}><form className="auth-card" onSubmit={async e=>{e.preventDefault();setAuthError("");if(authMode==="signup"){const {error:setupError}=await supabase.from("restaurant_members").select("restaurant_id").limit(1);if(setupError){setAuthError("Restaurant data isolation is not enabled yet. The administrator must run supabase/multi-tenant-migration.sql in Supabase first.");return;}const {data,error}=await supabase.auth.signUp({email:authEmail,password:authPassword,options:{data:{restaurant_name:restaurantName.trim()||"My Restaurant"}}});if(error){setAuthError(error.message);return;}setAuthError(data.session?"Restaurant account created.":"Account created. Check your email to confirm the address, then sign in.");}else{const {error}=await supabase.auth.signInWithPassword({email:authEmail,password:authPassword});if(error)setAuthError(error.message);}}}><div className="brand-mark"><UtensilsCrossed size={24}/></div><h1>Morya<span className="orange">Billing</span></h1><p>{authMode==="signup"?"Create your restaurant workspace.":"Sign in to manage restaurant bills and saved orders."}</p>{authError && <div className="notice">{authError}</div>}{authMode==="signup" && <label>Restaurant name<input value={restaurantName} onChange={e=>setRestaurantName(e.target.value)} placeholder="e.g. Morya Misal" autoComplete="organization" maxLength={80} required/></label>}<label>Email address<input type="email" value={authEmail} onChange={e=>setAuthEmail(e.target.value)} autoComplete="username" maxLength={254} required/></label><label>Password<input type="password" value={authPassword} onChange={e=>setAuthPassword(e.target.value)} autoComplete={authMode==="signup"?"new-password":"current-password"} minLength={authMode==="signup"?12:1} maxLength={128} required/></label><button className="checkout-btn" type="submit">{authMode==="signup"?"Create restaurant account":"Sign in"} <span>→</span></button><button type="button" className="print-btn" onClick={()=>{setAuthMode(authMode==="signup"?"signin":"signup");setAuthError("");}}>{authMode==="signup"?"Already have an account? Sign in":"New restaurant? Create an account"}</button><small>Each restaurant has its own private menu, tables, bills, settings and reports.</small></form></main>;
   return <main className={dark ? "app dark" : "app light"}>
     <aside className="sidebar">
       <div className="brand"><div className="brand-identity"><div className="brand-mark"><UtensilsCrossed size={22}/></div><div><strong>Morya<span>Billing</span></strong><small>RESTAURANT POS</small></div></div><InstallButton/></div>
       <div className="branch-label">WORKSPACE</div>
-      <nav>{nav.map(n => <button key={n.name} className={active === n.name ? "nav-item active" : "nav-item"} onClick={() => {setActive(n.name);setNotice("");}}><n.icon size={18}/><span>{n.name}</span>{n.name==="Bill History" && bills.length>0 && <em>{bills.length}</em>}</button>)}</nav>
+      <nav>{nav.map(n => <button key={n.name} type="button" aria-current={active === n.name ? "page" : undefined} className={active === n.name ? "nav-item active" : "nav-item"} onClick={() => {setActive(n.name);setNotice("");}}><n.icon size={18}/><span>{n.name}</span>{n.name==="Bill History" && bills.length>0 && <em>{bills.length}</em>}</button>)}</nav>
       <div className="sidebar-bottom"><div className="status-dot"/> <span>POS ready</span><span className="version">v0.1</span></div>
     </aside>
-    <section className="main-panel">
+    <section className="main-panel" key={active} aria-live="polite">
       <header className="topbar"><div className="topbar-heading"><h1>{active === "Billing" ? "Create a bill" : active}</h1></div><div className="top-actions"><span className="today"><Clock3 size={17}/><span>{new Date(clockNow).toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"})}<strong>{new Date(clockNow).toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true})}</strong></span></span>{active === "Settings" && <button className="icon-btn" aria-label="Toggle theme" onClick={() => setDark(!dark)}>{dark ? <Sun size={18}/> : <Moon size={18}/>}</button>}</div></header>
       {notice && <div className="notice"><span>{notice}</span><button onClick={() => setNotice("")}><X size={16}/></button></div>}
       {active === "Billing" && <section className="tables-dashboard">
@@ -361,7 +361,7 @@ export default function Home() {
         {draftLoading && <div className="table-draft-loading" role="status"><span className="culinary-loader" aria-hidden="true"><UtensilsCrossed size={34} strokeWidth={2.2}/><span className="culinary-loader-orbit"/></span><strong>Preparing Table {table}…</strong><small>Getting your order ready</small></div>}<div className={"billing-layout table-order-layout"+(draftLoading?" is-loading-draft":"")}>
           <div className="menu-area">
             <div className="search-box"><Search size={17}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search menu items…"/>{search && <button onClick={()=>setSearch("")}><X size={15}/></button>}<kbd>⌕</kbd></div>
-            <div className="categories"><button onClick={()=>{setFavoritesOnly(true);setCategory("All");}} className={favoritesOnly?"category favorite-category active-category":"category favorite-category"}><Star size={15} fill={favoritesOnly?"currentColor":"none"}/> Favorites ({favoriteIds.length})</button>{categories.map(c=><button key={c} onClick={()=>{setCategory(c);setFavoritesOnly(false);}} className={!favoritesOnly&&category===c?"category active-category":"category"}>{c}</button>)}</div>
+            <div className="categories"><button onClick={()=>{setFavoritesOnly(false);setCategory("All");}} className={favoritesOnly?"category favorite-category active-category":"category favorite-category"}><Star size={15} fill={favoritesOnly?"currentColor":"none"}/> Favorites ({favoriteIds.length})</button>{categories.map(c=><button key={c} onClick={()=>{setCategory(c);setFavoritesOnly(false);}} className={!favoritesOnly&&category===c?"category active-category":"category"}>{c}</button>)}</div>
             <div className="menu-grid">{filtered.map(p=><div key={p.id} className="menu-card-wrap"><span className={"favorite-star"+(favoriteIds.includes(p.id)?" is-favorite":"")} aria-hidden="true"><Star size={18} fill={favoriteIds.includes(p.id)?"currentColor":"none"}/></span><button className="menu-card" onClick={()=>add(p)}><span className="menu-card-top"><span className="item-icon"><UtensilsCrossed size={17}/></span>{cart.find(i=>i.id===p.id) ? <span className="added-qty">{cart.find(i=>i.id===p.id)?.qty} added</span> : <Plus size={16} className="add-icon"/>}</span><strong>{p.name}</strong><small>{p.category}</small><b>{money(p.price)}</b></button>{cart.some(i=>i.id===p.id) && <div className="menu-qty-control"><button type="button" aria-label={"Decrease "+p.name} onClick={()=>changeQty(p.id,-1)}>−</button><span>{cart.find(i=>i.id===p.id)?.qty}</span><button type="button" aria-label={"Increase "+p.name} onClick={()=>changeQty(p.id,1)}>+</button></div>}</div>)}</div>
             {filtered.length===0 && <div className="empty"><Search size={26}/><strong>No menu items found</strong><span>Try another search or category.</span></div>}
           </div>
