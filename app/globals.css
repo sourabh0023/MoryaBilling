@@ -696,3 +696,20 @@ input,select,textarea{accent-color:var(--orange)}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Premium layered glass depth across navigation, content, cards and overlays */
+.app .sidebar{isolation:isolate;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.018) 48%,rgba(244,123,32,.04)),rgba(15,20,26,.78);border-right:1px solid rgba(255,255,255,.14);box-shadow:inset -1px 0 rgba(255,255,255,.04),12px 0 48px rgba(0,0,0,.14);-webkit-backdrop-filter:blur(30px) saturate(155%);backdrop-filter:blur(30px) saturate(155%)}
+.app.light .sidebar{background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(255,255,255,.68)),rgba(245,248,252,.8);border-right-color:rgba(35,48,64,.1)}
+.app .topbar{position:relative;isolation:isolate;background:linear-gradient(100deg,rgba(255,255,255,.045),rgba(255,255,255,.012) 55%,rgba(244,123,32,.035));-webkit-backdrop-filter:blur(22px) saturate(145%);backdrop-filter:blur(22px) saturate(145%)}
+.app .topbar:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),rgba(244,123,32,.26),transparent);pointer-events:none}
+.app .content-card,.app .cart-panel,.app .checkout-modal,.app .install-help{position:relative;isolation:isolate;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.018) 50%,rgba(244,123,32,.035)),rgba(20,26,33,.78);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.13),inset 0 -1px 0 rgba(255,255,255,.025),0 20px 52px rgba(0,0,0,.18),0 3px 10px rgba(0,0,0,.08);-webkit-backdrop-filter:blur(28px) saturate(155%);backdrop-filter:blur(28px) saturate(155%)}
+.app.light .content-card,.app.light .cart-panel,.app.light .checkout-modal,.app.light .install-help{background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(255,255,255,.7) 55%,rgba(255,245,236,.48)),rgba(255,255,255,.8);border-color:rgba(255,255,255,.9);box-shadow:inset 0 1px 0 #fff,0 20px 52px rgba(35,48,64,.1)}
+.app .menu-card,.app .report-card,.app .order-meta,.app .search-box,.app .table-select,.app .payment-option{isolation:isolate;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.012)),var(--surface);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 9px 24px rgba(0,0,0,.08);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}
+.app.light .menu-card,.app.light .report-card,.app.light .order-meta,.app.light .search-box,.app.light .table-select,.app.light .payment-option{background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(255,255,255,.62)),var(--surface);border-color:rgba(255,255,255,.92);box-shadow:inset 0 1px 0 #fff,0 9px 24px rgba(35,48,64,.06)}
+.app .menu-card:hover,.app .report-card:hover{border-color:rgba(244,123,32,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 16px 36px rgba(0,0,0,.16)}
+.app .icon-btn,.app .secondary-btn,.app .print-btn,.app .category,.app .nav-item{-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%)}
+.app .modal-backdrop{background:rgba(4,7,11,.62);-webkit-backdrop-filter:blur(14px) saturate(120%);backdrop-filter:blur(14px) saturate(120%)}
+.app .checkout-modal{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 30px 96px rgba(0,0,0,.4)}
+.app .notice{background:linear-gradient(110deg,rgba(244,123,32,.17),rgba(244,123,32,.055));border-color:rgba(244,123,32,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 9px 26px rgba(0,0,0,.08)}
+.app .mobile-cart{border:1px solid rgba(255,255,255,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 16px 38px rgba(0,0,0,.28)}
+@media(prefers-reduced-transparency:reduce){.app .sidebar,.app .topbar,.app .content-card,.app .cart-panel,.app .checkout-modal,.app .install-help,.app .menu-card,.app .report-card,.app .order-meta,.app .search-box,.app .table-select,.app .payment-option{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--surface)}}
