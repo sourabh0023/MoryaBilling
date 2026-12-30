@@ -769,3 +769,17 @@ input,select,textarea{accent-color:var(--orange)}
     min-height: 100dvh;
   }
 }
+
+/* Developer X-Ray dashboard */
+.xray-dashboard .summary-list > div > span { display:flex; align-items:center; gap:9px; }
+.xray-good { color:#28a66a !important; }
+.xray-warn { color:#d99a32 !important; }
+.xray-module-list { display:grid; gap:0; border:1px solid var(--border,rgba(255,255,255,.1)); border-radius:14px; overflow:hidden; }
+.xray-module-list > div { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:13px 16px; border-bottom:1px solid var(--border,rgba(255,255,255,.1)); }
+.xray-module-list > div:last-child { border-bottom:0; }
+.xray-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+.xray-metrics > div { display:grid; gap:5px; padding:16px; border:1px solid var(--border,rgba(255,255,255,.1)); border-radius:14px; background:rgba(128,128,128,.06); }
+.xray-metrics strong { font-size:24px; }
+.xray-metrics span,.xray-notes { color:var(--muted,#888); }
+.xray-notes { margin:0; padding-left:20px; line-height:1.8; }
+@media(max-width:640px) { .xray-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); } .xray-module-list > div { padding:12px; } }
