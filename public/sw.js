@@ -1,5 +1,5 @@
-const CACHE_NAME = "moryabilling-shell-v3";
-const APP_SHELL = ["/", "/icon.svg", "/morya-misal-icon-256.png", "/morya-app-icon.svg", "/manifest.webmanifest"];
+const CACHE_NAME = "moryabilling-shell-v4";
+const APP_SHELL = ["/", "/icon.svg", "/morya-misal-icon-256.png", "/manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)));
