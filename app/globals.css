@@ -801,3 +801,6 @@ input,select,textarea{accent-color:var(--orange)}
 .checkout-btn:disabled,.print-btn:disabled,.primary-small:disabled{opacity:.48;cursor:not-allowed;transform:none!important;box-shadow:none!important}
 .app button:focus-visible{scroll-margin:16px}
 @media(prefers-reduced-motion:reduce){.skeleton:after{animation:none}.main-panel{animation:none}.nav-item.active:after{animation:none}}
+
+.brand-mark.brand-logo{width:46px;height:46px;display:grid;place-items:center;overflow:hidden;background:transparent;border:0;box-shadow:none;border-radius:12px;flex:0 0 46px}
+.brand-mark.brand-logo img{display:block;width:100%;height:100%;object-fit:contain}
