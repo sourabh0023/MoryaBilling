@@ -17,7 +17,7 @@ export default function manifest(): MetadataRoute.Manifest {
     prefer_related_applications: false,
     icons: [
       { src: "/morya-misal-icon-256.png", sizes: "128x128", type: "image/png", purpose: "any" },
-      { src: "/morya-app-icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any maskable" }
+      { src: "/morya-app-icon.svg", sizes: "any", type: "image/svg+xml", purpose: "maskable" }
     ]
   };
 }
