@@ -1,4 +1,4 @@
-const CACHE_NAME = "moryabilling-shell-v2";
+const CACHE_NAME = "moryabilling-shell-v3";
 const APP_SHELL = ["/", "/icon.svg", "/morya-misal-icon-256.png", "/morya-app-icon.svg", "/manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {
