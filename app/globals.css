@@ -836,3 +836,23 @@ html,body{width:100%;max-width:100%;overflow-x:clip}
   .sidebar .brand-identity .brand-mark.brand-logo{width:52px!important;height:52px!important;flex-basis:52px!important}
   .sidebar .brand-identity{gap:7px!important;max-width:calc(100% - 48px)!important}
 }
+
+
+/* Table open skeleton shimmer */
+.table-shimmer-overlay{display:flex;align-items:stretch;justify-content:center;padding:clamp(14px,3vw,28px);background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(5px)}
+.table-shimmer-content{width:min(100%,900px);display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,.62fr);gap:13px;align-content:center;position:relative}
+.table-shimmer-heading,.table-shimmer-search,.table-shimmer-categories,.table-shimmer-menu-grid{grid-column:1}
+.table-shimmer-heading{display:flex;flex-direction:column;gap:9px;padding:4px 0 7px}
+.table-shimmer-line,.table-shimmer-search,.table-shimmer-categories i,.table-shimmer-menu-card,.table-shimmer-menu-card i,.table-shimmer-menu-card b,.table-shimmer-menu-card span,.table-shimmer-cart i,.table-shimmer-cart b,.table-shimmer-cart span,.table-shimmer-cart strong{display:block;border-radius:9px;background:linear-gradient(100deg,color-mix(in srgb,var(--panel) 92%,#fff 8%) 20%,color-mix(in srgb,var(--panel) 70%,#fff 30%) 38%,color-mix(in srgb,var(--panel) 92%,#fff 8%) 56%);background-size:220% 100%;animation:tableShimmer 1.25s ease-in-out infinite}
+.table-shimmer-line.shimmer-short{width:76px;height:9px}.table-shimmer-line.shimmer-title{width:48%;height:22px}
+.table-shimmer-search{height:43px;width:100%}
+.table-shimmer-categories{display:flex;gap:8px;overflow:hidden}.table-shimmer-categories i{height:31px;flex:1;min-width:40px}
+.table-shimmer-menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.table-shimmer-menu-card{height:92px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--line);background-color:var(--panel)}
+.table-shimmer-menu-card i{width:32px;height:7px}.table-shimmer-menu-card b{width:78%;height:11px}.table-shimmer-menu-card span{width:34%;height:8px}
+.table-shimmer-cart{grid-column:2;grid-row:1/5;min-height:250px;padding:17px;border:1px solid var(--line);border-radius:16px;background:var(--panel);display:flex;flex-direction:column;gap:15px}
+.table-shimmer-cart i{width:60%;height:18px}.table-shimmer-cart b{width:90%;height:36px;margin:8px 0}.table-shimmer-cart span{height:34px;width:100%}.table-shimmer-cart strong{height:42px;width:100%;margin-top:auto}
+.table-shimmer-content>p{grid-column:1/-1;margin:0;text-align:center;color:var(--text);font-size:13px;font-weight:650}
+@keyframes tableShimmer{0%{background-position:100% 0}100%{background-position:-120% 0}}
+@media(max-width:600px){.table-shimmer-content{grid-template-columns:minmax(0,1fr) 112px;gap:9px}.table-shimmer-menu-grid{grid-template-columns:1fr 1fr;gap:7px}.table-shimmer-menu-card{height:76px;padding:9px}.table-shimmer-cart{padding:11px;min-height:220px;gap:12px}.table-shimmer-line.shimmer-title{width:65%}.table-shimmer-content>p{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.table-shimmer-line,.table-shimmer-search,.table-shimmer-categories i,.table-shimmer-menu-card i,.table-shimmer-menu-card b,.table-shimmer-menu-card span,.table-shimmer-cart i,.table-shimmer-cart b,.table-shimmer-cart span,.table-shimmer-cart strong{animation:none}}
