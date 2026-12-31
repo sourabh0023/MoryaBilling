@@ -14,7 +14,7 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: "#111315",
     categories: ["business", "food"],
     icons: [
-      { src: "/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" }
+      { src: "/morya-misal-icon-256.png", sizes: "64x64", type: "image/png", purpose: "any" }
     ]
   };
 }
