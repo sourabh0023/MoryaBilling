@@ -7,9 +7,9 @@ export const metadata: Metadata = {
   applicationName: "MoryaBilling",
   manifest: "/manifest.webmanifest",
   icons: {
-    icon: [{ url: "/morya-misal-icon-256.png", type: "image/png", sizes: "128x128" }],
-    shortcut: ["/morya-misal-icon-256.png"],
-    apple: [{ url: "/morya-misal-icon-256.png", type: "image/png", sizes: "128x128" }]
+    icon: [{ url: "/morya-app-icon.svg", type: "image/svg+xml", sizes: "any" }],
+    shortcut: ["/morya-app-icon.svg"],
+    apple: [{ url: "/morya-app-icon.svg", type: "image/svg+xml" }]
   },
   appleWebApp: {
     capable: true,
